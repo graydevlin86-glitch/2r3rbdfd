@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="Penguinz — a multiplayer VR game with Freeze Tag, Ice Racing, Casual play and more.">
+  <title>Penguinz — Multiplayer VR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#080d13;--panel:#101a24;--ice:#8cddff;--muted:#a3b3c1;--line:rgba(180,220,245,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f4f9fc;font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#9bdfff 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+    a{color:inherit;text-decoration:none}.nav{position:fixed;z-index:5;top:18px;left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(9,16,23,.78);backdrop-filter:blur(16px)}
+    .brand{font:700 1.1rem "Space Grotesk";letter-spacing:.12em}.brand span{color:var(--ice)}.links{display:flex;align-items:center;gap:24px;font-size:.9rem;color:#c1d0db}.links a:hover{color:var(--ice)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--ice);color:#071019;font-weight:800;padding:11px 16px;transition:.2s}.nav-cta:hover,.button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    main{position:relative}.hero{min-height:760px;min-height:100svh;display:grid;place-items:center;text-align:center;padding:140px 22px 90px;position:relative;isolation:isolate}.glow{position:absolute;z-index:-1;width:min(720px,90vw);height:480px;border-radius:50%;background:radial-gradient(ellipse,rgba(76,177,225,.2),transparent 68%);filter:blur(12px)}
+    .eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:#b8d9eb;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#8cddff;box-shadow:0 0 14px #8cddff}
+    h1{font:700 clamp(4.5rem,15vw,10.5rem)/.88 "Space Grotesk";letter-spacing:-.09em;margin:30px 0 20px;text-shadow:0 0 70px rgba(140,221,255,.16)}h1 span{color:var(--ice)}.hero p{max-width:560px;margin:0 auto;color:var(--muted);font-size:clamp(1rem,2.4vw,1.18rem);line-height:1.75}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.button.secondary{background:transparent;color:#e9f6ff;border:1px solid var(--line)}.scroll{position:absolute;bottom:28px;color:#72899a;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+    section{width:min(1000px,calc(100% - 40px));margin:0 auto;padding:92px 0}.section-kicker{color:var(--ice);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.section-title{font:700 clamp(2.2rem,6vw,4rem)/1 "Space Grotesk";letter-spacing:-.06em;margin:14px 0 16px}.section-copy{max-width:620px;color:var(--muted);line-height:1.8}
+    .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}.mode{min-height:180px;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(21,37,51,.9),rgba(12,20,29,.88));transition:.2s}.mode:hover{transform:translateY(-4px);border-color:rgba(140,221,255,.4)}.mode-icon{font-size:1.7rem}.mode h3{font:700 1.25rem "Space Grotesk";margin:18px 0 7px}.mode p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.6}
+    .discord{padding:38px;border:1px solid rgba(140,221,255,.2);border-radius:24px;background:radial-gradient(ellipse at 100% 0%,rgba(84,179,226,.15),transparent 55%),var(--panel);display:flex;align-items:center;justify-content:space-between;gap:24px}.discord h2{font:700 clamp(1.8rem,5vw,3rem) "Space Grotesk";letter-spacing:-.05em;margin:0 0 10px}.discord p{margin:0;color:var(--muted);line-height:1.7}.coming{margin-top:22px;display:inline-block;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:#c3d8e6;font-size:.8rem}
+    footer{width:min(1000px,calc(100% - 40px));margin:0 auto;padding:28px 0 38px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#7f94a3;font-size:.82rem}
+    @media(max-width:700px){.links{gap:12px}.links a:not(.nav-cta){display:none}.hero{min-height:740px;min-height:92svh}.modes{grid-template-columns:1fr}.mode{min-height:0}.discord{align-items:flex-start;flex-direction:column}section{padding:70px 0}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#top">PENGUIN<span>Z</span></a>
+    <div class="links"><a href="#about">About</a><a href="#modes">Modes</a><a href="#discord">Community</a><a class="nav-cta" href="#game">Get the game</a></div>
+  </nav>
+  <main id="top">
+    <header class="hero">
+      <div class="glow"></div>
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Multiplayer VR · In development</div>
+        <h1>PENGUIN<span>Z</span></h1>
+        <p>Hop in, meet up, and have fun. Penguinz is a multiplayer VR game with different ways to play and more on the way.</p>
+        <div class="actions"><a class="button" href="https://discord.gg/TSxaTZgd" target="_blank" rel="noopener">Join the Discord ↗</a><a class="button secondary" href="#about">Explore Penguinz</a></div>
+      </div>
+      <div class="scroll">Scroll to explore ↓</div>
+    </header>
+    <section id="about">
+      <div class="section-kicker">01 / About</div>
+      <h2 class="section-title">A little game.<br>A lot to do.</h2>
+      <p class="section-copy">Penguinz is a multiplayer VR game where you can hang out, play with friends, and jump into different activities. The game is currently in development, so there’s more to come.</p>
+    </section>
+    <section id="modes">
+      <div class="section-kicker">02 / Game modes</div>
+      <h2 class="section-title">Pick your vibe.</h2>
+      <p class="section-copy">Whether you're competing or just chilling, there's a way to play.</p>
+      <div class="modes">
+        <article class="mode"><div class="mode-icon">❄️</div><h3>Freeze Tag</h3><p>Tag other players and try not to get frozen.</p></article>
+        <article class="mode"><div class="mode-icon">🏁</div><h3>Ice Racing</h3><p>Race across the ice and see who makes it first.</p></article>
+        <article class="mode"><div class="mode-icon">🐧</div><h3>Casual</h3><p>Hang out, explore, and enjoy the game with friends.</p></article>
+      </div>
+    </section>
+    <section id="discord">
+      <div class="discord">
+        <div><div class="section-kicker">03 / Community</div><h2>Find your people.</h2><p>Join the official Penguinz Discord for updates, announcements, and playtest information.</p></div>
+        <a class="button" href="https://discord.gg/TSxaTZgd" target="_blank" rel="noopener">Join Discord ↗</a>
+      </div>
+    </section>
+    <section id="game">
+      <div class="section-kicker">04 / Play Penguinz</div>
+      <h2 class="section-title">Coming soon.</h2>
+      <p class="section-copy">Penguinz is still in development. Join the Discord to keep up with progress and find out when you can play.</p>
+      <span class="coming">Game release · Coming soon</span>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> Penguinz</span><span>Made for the fun of it. 🐧</span></footer>
+  <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
